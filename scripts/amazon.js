@@ -37,6 +37,7 @@
 }];*/
 //looping the arrays into html valuesusin(forEach())//
 //step02 combine this html together
+import {cart} from "../data/cart.js";
 let productsHTML='';
 products.forEach((product)=>{
     productsHTML +=`<div class="product-container">
@@ -56,7 +57,6 @@ products.forEach((product)=>{
             ${product.rating.count}
         </div>
         </div>
-
         <div class="product-price">
        $  ${(product.priceCents/100).toFixed(2)}
         </div>
@@ -75,18 +75,16 @@ products.forEach((product)=>{
             <option value="10">10</option>
         </select>
         </div>
-
         <div class="product-spacer"></div>
-
         <div class="added-to-cart">
         <img src="images/icons/checkmark.png">
         Added
         </div>
-
         <button class="add-to-cart-button button-primary js-add-to-cart" data-product-id="${product.id}">
         Add to Cart
         </button>
-    </div>`;   
+    </div>`; 
+   // console.log(product.name)  
 });
 //put into on web pages
 document.querySelector('.js-products-grid').innerHTML=productsHTML
@@ -94,15 +92,16 @@ document.querySelectorAll('.js-add-to-cart')
 .forEach((button)=>{
     button.addEventListener('click',()=>{
         // call the data of add to cart button
-        const productId =button.dataset.productId;
+        const productId = button.dataset.productId ;
+       //  let productName = button.dataset.productName
         //pit the variable for addto cart and push the cart array from this onclick to that card
-
-        //
-         let matchingItem;
+       // console.log(productId)
+         let matchingItem="";
         cart.forEach((item)=>{
             if(productId===item.productId)
                 {
                 matchingItem=item;
+                //console.log(item)
             }
         });
         if(matchingItem)
@@ -112,12 +111,11 @@ document.querySelectorAll('.js-add-to-cart')
         else{
               cart.push({
                 productId:productId,
-              quantity:1
+                quantity:1
         });
         }
         //
         let cartQuantity=0;
-
         cart.forEach((item)=>
             {
                 cartQuantity+=item.quantity;
@@ -127,3 +125,6 @@ document.querySelectorAll('.js-add-to-cart')
         console.log(cart)
     });
 });
+
+
+//console.log(products)
