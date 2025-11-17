@@ -37,16 +37,8 @@
 }];*/
 //looping the arrays into html valuesusin(forEach())//
 //step02 combine this html together
-import {cart} from "../data/cart.js";
+import {cart,addToCart} from "../data/cart.js";
 import { products } from "../data/products.js";
-
-
-
-
-
-
-
-
 
 let productsHTML='';
 products.forEach((product)=>{
@@ -97,42 +89,32 @@ products.forEach((product)=>{
    // console.log(product.name)  
 });
 //put into on web pages
-document.querySelector('.js-products-grid').innerHTML=productsHTML
+document.querySelector('.js-products-grid').innerHTML=productsHTML;
+
+ function updateCartQuantity()
+ {
+     let cartQuantity=0;
+        cart.forEach((cartItem)=>
+            {
+                cartQuantity+=cartItem.quantity;
+        });
+        document.querySelector('.js-cart-quantity').innerHTML=cartQuantity
+        console.log(cartQuantity)
+        console.log(cart)
+ }
+
+
 document.querySelectorAll('.js-add-to-cart')
 .forEach((button)=>{
     button.addEventListener('click',()=>{
         // call the data of add to cart button
         const productId = button.dataset.productId ;
        //  let productName = button.dataset.productName
-        //pit the variable for addto cart and push the cart array from this onclick to that card
-       // console.log(productId)
-         let matchingItem="";
-        cart.forEach((item)=>{
-            if(productId===item.productId)
-                {
-                matchingItem=item;
-                //console.log(item)
-            }
-        });
-        if(matchingItem)
-         {
-            matchingItem.quantity+=1;
-        }
-        else{
-              cart.push({
-                productId:productId,
-                quantity:1
-        });
-        }
-        //
-        let cartQuantity=0;
-        cart.forEach((item)=>
-            {
-                cartQuantity+=item.quantity;
-        });
-        document.querySelector('.js-cart-quantity').innerHTML=cartQuantity
-        console.log(cartQuantity)
-        console.log(cart)
+     
+          addToCart(productId );
+           updateCartQuantity()
+        
+       
     });
 });
 
