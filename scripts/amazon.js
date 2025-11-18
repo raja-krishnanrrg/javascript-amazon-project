@@ -39,7 +39,6 @@
 //step02 combine this html together
 import {cart,addToCart} from "../data/cart.js";
 import { products } from "../data/products.js";
-
 let productsHTML='';
 products.forEach((product)=>{
     productsHTML +=`<div class="product-container">
@@ -89,7 +88,7 @@ products.forEach((product)=>{
    // console.log(product.name)  
 });
 //put into on web pages
-document.querySelector('.js-products-grid').innerHTML=productsHTML;
+ document.querySelector('.js-products-grid').innerHTML=productsHTML;
 
  function updateCartQuantity()
  {
