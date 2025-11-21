@@ -90,7 +90,7 @@ products.forEach((product)=>{
    // console.log(product.name)  
 });
 //put into on web pages
- document.querySelector('.js-products-grid').innerHTML=productsHTML;
+ document.querySelector('.js-products-grid').innerHTML+= productsHTML;
 
  function updateCartQuantity()
  {
@@ -111,7 +111,6 @@ document.querySelectorAll('.js-add-to-cart')
         // call the data of add to cart button
         const productId = button.dataset.productId ;
        //  let productName = button.dataset.productName
-     
           addToCart(productId);
            updateCartQuantity()
         

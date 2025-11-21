@@ -3,22 +3,18 @@ import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 let cartSummaryHtml = "";
 cart.forEach((cartItem) => {
-
     const productId = cartItem.productId;
-
     let matchingProduct;
     products.forEach((product) => {
-
         if (product.id === productId) {
             matchingProduct = product;
             //  product=matchingProduct;
         }
-
     });
     console.log(matchingProduct);
-
     cartSummaryHtml +=
-        `<div class="cart-item-container">
+        `<div class="cart-item-container 
+        js-cart-item-continer-${matchingProduct.id}">
                         <div class="delivery-date">
                         Delivery date: Tuesday, June 21
                         </div>
@@ -100,8 +96,11 @@ document.querySelectorAll(".js-delete-link").forEach((link) => {
      link.addEventListener("click",() => {
         const productId = link.dataset.productId;
        //  console.log(productId)
-         removeFromCart(productId)
-         console.log(cart); 
+         removeFromCart(productId);
+      const container =  
+       document.querySelector(`.js-cart-item-continer-${productId}`)
+       //console.log(container)
+        container.remove()
     });  
 });
 
