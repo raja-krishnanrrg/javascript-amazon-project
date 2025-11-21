@@ -112,7 +112,7 @@ document.querySelectorAll('.js-add-to-cart')
         const productId = button.dataset.productId ;
        //  let productName = button.dataset.productName
      
-          addToCart(productId );
+          addToCart(productId);
            updateCartQuantity()
         
        
